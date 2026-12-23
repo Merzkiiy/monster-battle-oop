@@ -1,0 +1,21 @@
+name: Verify monster battle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compare original and OOP versions
+        run: |
+          node original.js > original-output.txt
+          node battle.js > oop-output.txt
+          diff -u original-output.txt oop-output.txt
+          echo "Original and refactored output match."
+      - name: Run battle in Node.js console
+        run: node battle.js
